@@ -49,7 +49,7 @@ const noUps=()=>Object.fromEntries(Object.keys(UPS).map(k=>[k,0]));let U=noUps()
 const X={get draw(){return S.draw},get reach(){return S.reach},get blast(){return S.blast*(1+.35*U.blast)},get assist(){return S.assist+U.aim},get hearts(){return 5+U.cart}};
 
 /* ---------- sound: recorded files, played through one volume that the platform can always shut ---------- */
-let AC,out,music,creaking=0,snd=PG.store.getItem('bow-mute')!=='1';
+let AC,out,music,snd=PG.store.getItem('bow-mute')!=='1';
 const BUF={},LAST={};
 const getBuf=n=>fetch(''+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(b=>BUF[n]=b).catch(()=>{});
 const loud=()=>snd&&PG.audio&&!PG.paused;
@@ -57,7 +57,7 @@ function volume(){if(!AC)return;out.gain.value=loud()?.8:0;if(PG.paused||!PG.aud
 function audio(){
  if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;AC=new A();
   out=AC.createGain();const cp=AC.createDynamicsCompressor();out.connect(cp);cp.connect(AC.destination);
-  for(const n of['shot1','shot2','boom1','boom2','pop','clang1','clang2','hurt','ice','zap','fire','up','win','lose','click','creak'])getBuf(n);
+  for(const n of['shot1','shot2','boom1','boom2','pop','clang1','clang2','hurt','ice','zap','fire','up','win','lose','click'])getBuf(n);
   getBuf('music').then(b=>{if(!b)return;music=AC.createBufferSource();const v=AC.createGain();v.gain.value=.28;music.buffer=b;music.loop=true;music.connect(v);v.connect(out);music.start()})}
  volume();
 }
@@ -67,8 +67,6 @@ const fx={shot:p=>play(one('shot1','shot2'),.5+p*.4,(1.15-p*.25)*vary()),
  boom:b=>play(b?'boom2':'boom1',b?1:.7,vary()),pop:n=>play('pop',.7,Math.min(2,1+n*.08)),clang:()=>play(one('clang1','clang2'),.8,vary()),
  hurt:()=>play('hurt',1),fire:()=>play('fire',.5,vary()),ice:()=>play('ice',.8,vary()),zap:()=>play('zap',.5,vary()),
  up:()=>play('up',.8),win:()=>play('win',1),lose:()=>play('lose',1)};
-// the game steers a bow creak every frame; here that starts one recorded creak per pull
-const creak={o:{frequency:{setTargetAtTime(){}}},v:{gain:{setTargetAtTime(v){if(v>0&&!creaking)play('creak',.4,1.2);creaking=v>0||(creaking&&pull>.03)}}}};
 const mark=()=>{$('snd').setAttribute('aria-pressed',snd);$('sndw').setAttribute('d',snd?'M17 9q2 3 0 6M20 6q4 6 0 12':'M17 9l5 6M22 9l-5 6')};
 $('snd').onclick=()=>{snd=!snd;PG.store.setItem('bow-mute',snd?'0':'1');audio();mark()};mark();
 document.addEventListener('click',e=>{if(e.target.closest('button'))play('click',.5)});
@@ -286,7 +284,6 @@ function step(dt){
  const v=cart();D+=v*dt;
  for(const l of late.splice(0)){l[0]-=dt;l[0]<=0?l[1]():late.push(l)}
  plan=(drag||mode==='menu')&&pull>.03?makePlan():null;
- if(creak&&AC){creak.o.frequency.setTargetAtTime(70+pull*130,AC.currentTime,.03);creak.v.gain.setTargetAtTime(drag&&want>pull+.01?.09:0,AC.currentTime,.03)}
  for(const f of fires){f.t-=dt;f.a+=dt;f.z-=v*dt;for(const e of things)if(!e.dead&&e.k!=='wall'&&Math.hypot(e.x-f.x,e.z-f.z)<f.r+.2){if(e.K.obj){if(e.k==='fence')smash(e)}else e.burn=1.6}}fires=fires.filter(f=>f.t>0&&f.z>-2);
  for(const z of zaps){z.a+=dt;z.from.z-=v*dt;z.to.z-=v*dt}zaps=zaps.filter(z=>z.a<.32);
  for(const e of things){e.age+=dt;e.stun-=dt;
