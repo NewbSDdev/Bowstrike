@@ -31,21 +31,28 @@ sync();
 
 /* ---------- upgrades: X holds the slider values with the player's upgrades added ---------- */
 const UPS={ // name, what it does, most times it can be taken, icon
- fire:['Fire arrows','Hits leave flames that burn any knight who walks in',2,'<path d="M28 50C12 50 9 36 17 26c1 5 4 6 5 6C20 20 26 12 32 6c-1 9 5 12 9 19 6 11 1 25-13 25z" fill="#ff7a1f"/><path d="M28 48c-7 0-8-8-1-15 0 4 7 5 7 10 0 3-2 5-6 5z" fill="#ffd23f" stroke-width="2"/>','Flames spread wider and burn longer'],
- ice:['Ice arrows','Hits freeze nearby knights, and frozen shields can’t block',2,'<path d="M28 6L40 22 34 50H22L16 22z" fill="#8fe3ff"/><path d="M16 22l12 6 12-6M28 28v22"/><path d="M8 34l5 12M48 34l-5 12"/>','Freezes a wider area for longer'],
- bolt:['Lightning arrows','Each hit jumps to 2 more knights',2,'<path d="M32 5L12 31h13l-5 20 24-29H30z" fill="#ffd23f"/>','Each hit jumps to 3 more knights'],
+ fire:['Fire arrows','Hits leave flames that burn any knight who walks in',2,'<path d="M28 50C12 50 9 36 17 26c1 5 4 6 5 6C20 20 26 12 32 6c-1 9 5 12 9 19 6 11 1 25-13 25z" fill="#ff7a1f"/><path d="M28 48c-7 0-8-8-1-15 0 4 7 5 7 10 0 3-2 5-6 5z" fill="#ffd23f" stroke-width="2"/>'],
+ ice:['Ice arrows','Hits freeze nearby knights, and frozen shields can’t block',2,'<path d="M28 6L40 22 34 50H22L16 22z" fill="#8fe3ff"/><path d="M16 22l12 6 12-6M28 28v22"/><path d="M8 34l5 12M48 34l-5 12"/>'],
+ bolt:['Lightning arrows','Each hit jumps to 3 more knights',2,'<path d="M32 5L12 31h13l-5 20 24-29H30z" fill="#ffd23f"/>'],
  blast:['Bomb tips','Explosions 35% bigger',2,'<circle cx="26" cy="33" r="16" fill="#e8402f"/><path d="M36 20l5-6q5-5 9 0M20 28q2-5 7-5"/>'],
  steel:['Shield breakers','One straight hit knocks the shield away',1,'<path d="M10 10q18 6 36 0 3 26-18 38Q7 36 10 10z" fill="#ffd23f"/><path d="M31 10l-8 14 10 6-8 17"/>'],
- triple:['Triple shot','The strongest upgrade: every pull fires three arrows',1,'<path d="M28 50V8M22 15l6-8 6 8M14 48L8 16M4 23l4-8 8 5M42 48l6-32M40 20l8-5 4 8" stroke-width="4"/>'],
+ triple:['Triple shot','Every pull fires three arrows',1,'<path d="M28 50V8M22 15l6-8 6 8M14 48L8 16M4 23l4-8 8 5M42 48l6-32M40 20l8-5 4 8" stroke-width="4"/>'],
  aim:['Hawk sight','Arrows find targets 1 m wider',2,'<circle cx="28" cy="28" r="17" fill="#ffd23f"/><path d="M28 4v14M28 38v14M4 28h14M38 28h14"/>'],
  cart:['Iron cart','Room for one more heart, and one heart back',2,'<path d="M8 20h40l-5 18H13z" fill="#9aa3bd"/><circle cx="17" cy="44" r="5" fill="#ffd23f"/><circle cx="39" cy="44" r="5" fill="#ffd23f"/><path d="M28 34c-7-5-7-10-3-10q2 0 3 2 1-2 3-2c4 0 4 5-3 10z" fill="#e8402f" stroke-width="2"/>']};
-const STOPS={runners:['Runners are next. They come fast.',['fire','ice','cart']],shields:['Shields are next. Two straight hits break one.',['steel','bolt','ice']],
- bombers:['Bombers are next. Set them off near their friends.',['triple','blast','bolt']],caravan:['The caravan guard is next.',['steel','fire','cart']],
- archers:['Archers are next. They shoot from far away.',['triple','aim','bolt']],giant:['A giant is next. It takes three hits.',['fire','ice','blast']],
- dodgers:['Dodgers are next. They weave from side to side.',['ice','triple','aim']],night:['The night captain is next.',['steel','bolt','cart']],
- siege:['The fortress guard is next, all together.',['triple','fire','cart']],king:['The king is next. His shield is huge.',['steel','ice','blast']],
- crowd:['A big crowd is next.',['triple','fire','bolt']],captain:['The captain is next, with a huge shield.',['triple','steel','ice','cart']]};
-const noUps=()=>Object.fromEntries(Object.keys(UPS).map(k=>[k,0]));let U=noUps();
+// special arrows run out; every other upgrade is kept. One kind is loaded at a time, and a new one starts a fresh countdown
+const ARROWS=['fire','ice','bolt','triple'],HOLD=15,isArrow=k=>ARROWS.includes(k);
+// each stop offers either two kinds of arrow or two upgrades to keep
+const STOPS={runners:['Runners are next. They come fast.',['fire','ice']],shields:['Shields are next. Two straight hits break one.',['steel','cart']],
+ bombers:['Bombers are next. Set them off near their friends.',['triple','bolt']],caravan:['The caravan guard is next.',['blast','aim','steel']],
+ archers:['Archers are next. They shoot from far away.',['aim','blast','steel']],giant:['A giant is next. It takes three hits.',['fire','ice']],
+ dodgers:['Dodgers are next. They weave from side to side.',['ice','triple']],night:['The night captain is next.',['cart','blast','steel']],
+ siege:['The fortress guard is next, all together.',['triple','fire']],king:['The king is next. His shield is huge.',['steel','blast','cart']],
+ ambush:['An ambush is next.',['triple','fire']],pass:['The gate guard is next.',['bolt','triple']],woods:['More knights are hiding in the trees.',['fire','bolt']],
+ captains:['The night captain is close.',['triple','ice']],lava:['They are coming from both sides.',['bolt','ice']],
+ gate:['More of them behind these.',['ice','bolt']],throne:['The king is close.',['triple','fire']],
+ crowd:['A big crowd is next.',['triple','bolt']],captain:['The captain is next, with a huge shield.',['blast','steel']]};
+const noUps=()=>Object.fromEntries(Object.keys(UPS).map(k=>[k,0]));let U=noUps(),power=null;
+const kept=u=>({...u,...Object.fromEntries(ARROWS.map(k=>[k,0]))});
 const X={get draw(){return S.draw},get reach(){return S.reach},get blast(){return S.blast*(1+.35*U.blast)},get assist(){return S.assist+U.aim},get hearts(){return 5+U.cart}};
 
 /* ---------- sound: recorded files, played through one volume that the platform can always shut ---------- */
@@ -71,9 +78,9 @@ const mark=()=>{$('snd').setAttribute('aria-pressed',snd);$('sndw').setAttribute
 $('snd').onclick=()=>{snd=!snd;PG.store.setItem('bow-mute',snd?'0':'1');audio();mark()};mark();
 document.addEventListener('click',e=>{if(e.target.closest('button'))play('click',.5)});
 
-/* ---------- level: [cart metres, what, x, z] ---------- */
+/* ---------- level: [cart metres, what, x, z], or [cart metres, 'arrow', kind, x] ---------- */
 const V=2.6, FAR=40;
-const LEVELS=[{name:'Meadow village',range:[23,28],add:[[104,'heart',-2.8],[172,'heart',2.6],[194,'heart',0]],end:222,foe:.8,list:[
+const LEVELS=[{name:'Meadow village',range:[23,28],add:[[108,'arrow','triple',-2.5],[104,'heart',-2.8],[172,'heart',2.6],[194,'heart',0]],end:222,foe:.8,list:[
  [0,'tip','Pull down, aim, and let go'],[0,'man',0,17],[0,'man',-2.4,24],[0,'man',2.4,27],
  [18,'man',-1.5],[18,'man',1.5],[21,'keg',0],[22,'man',.8],[22,'man',-.8],
  [36,'tip','Pull longer to reach the far ones'],[36,'man',-4],[37,'man',-2.6],[37,'keg',-3.2],[39,'man',3.5],
@@ -90,7 +97,7 @@ const LEVELS=[{name:'Meadow village',range:[23,28],add:[[104,'heart',-2.8],[172,
  [176,'wall',-3.4],[176,'hide',-4],[176,'hide',-2.8],[190,'shield',-3],[190,'shield',3],
  [202,'shop','captain'],
  [206,'tip','The captain! Break the shield or bend around it'],[206,'boss',0],[212,'run',-3],[216,'run',3]]},
-{name:'Golden desert',range:[24,29],add:[[40,'heart',-2.6],[92,'tip','Archers! They shoot from far away, so get them first'],[92,'bow',2.5],[118,'heart',2.6],[136,'bow',-3],[160,'bow',3],[178,'heart',0],[196,'bow',-3.5],[204,'heart',3]],end:226,foe:1.2,more:.65,list:[
+{name:'Golden desert',range:[24,29],add:[[30,'arrow','ice',2.6],[108,'arrow','fire',-2.4],[178,'arrow','triple',-2.6],[40,'heart',-2.6],[92,'tip','Archers! They shoot from far away, so get them first'],[92,'bow',2.5],[118,'heart',2.6],[136,'bow',-3],[160,'bow',3],[178,'heart',0],[196,'bow',-3.5],[204,'heart',3]],end:226,foe:1.2,more:.65,list:[
  [0,'tip','Bombers! Hit them close to their friends'],[0,'bomb',0,25],[0,'man',-1.5,26],[0,'man',1.5,26],[10,'shield',-2.5],[14,'man',2.5],[15,'man',3.6],
  [26,'bomb',-2.5],[26,'man',-3.6],[27,'man',-1.4],[32,'run',2],[34,'run',-1],[42,'wall',3.4],[42,'hide',3.4],[46,'shield',-2],[48,'man',-3.2],
  [62,'shop','bombers'],
@@ -101,7 +108,7 @@ const LEVELS=[{name:'Meadow village',range:[23,28],add:[[104,'heart',-2.8],[172,
  [146,'shield',-3],[146,'shield',0],[146,'shield',3],[149,'keg',-1.5],[149,'keg',1.5],[152,'bomb',0],
  [166,'run',-3],[168,'run',3],[170,'bomb',-1],[172,'bomb',1],[182,'wall',3.4],[182,'hide',3.4],[184,'wall',-3.4],[184,'hide',-3.4],
  [198,'tip','The caravan captain and his bombers!'],[198,'boss',0],[202,'bomb',-3.5],[206,'bomb',3.5],[212,'man',-2.5],[212,'man',2.5]]},
-{name:'Frozen pass',range:[23,28],add:[[30,'heart',3],[74,'tip','Bomb throwers! Shoot the bombs before they roll into you'],[74,'lob',0],[104,'heart',-2.6],[106,'lob',3],[132,'lob',-2],[158,'heart',2.6],[176,'lob',2.5],[180,'heart',-3],[196,'lob',0],[210,'heart',2.8]],end:232,foe:1.3,more:.6,list:[
+{name:'Frozen pass',range:[23,28],add:[[22,'arrow','fire',2.6],[78,'arrow','triple',-2.6],[104,'shop','ambush'],[186,'shop','pass'],[30,'heart',3],[74,'tip','Bomb throwers! Shoot the bombs before they roll into you'],[74,'lob',0],[104,'heart',-2.6],[106,'lob',3],[132,'lob',-2],[158,'heart',2.6],[176,'lob',2.5],[180,'heart',-3],[196,'lob',0],[210,'heart',2.8]],end:232,foe:1.18,more:.4,list:[
  [0,'tip','Archers stay back and keep shooting. Pull long to reach them'],[0,'bow',0,26],[4,'man',-2],[4,'man',2],[14,'bow',-3],[18,'shield',1.5],[22,'man',-2.6],[23,'man',-1.4],
  [34,'run',0],[36,'run',2.5],[38,'bow',3],[46,'bomb',-1],[47,'man',-2.2],[47,'man',.4],
  [62,'shop','archers'],
@@ -110,7 +117,7 @@ const LEVELS=[{name:'Meadow village',range:[23,28],add:[[104,'heart',-2.8],[172,
  [142,'shop','giant'],
  [146,'tip','A giant! Three hits bring it down'],[146,'big',0],[150,'man',-3],[150,'man',3],[162,'shield',-2.5],[164,'bow',2.8],[166,'bow',-3.6],[172,'run',0],
  [184,'big',-2.2],[184,'big',2.2],[190,'bomb',0],[200,'bow',-3],[200,'bow',3],[206,'shield',0],[214,'boss',0],[218,'run',-3],[220,'run',3]]},
-{name:'Moonlit woods',range:[26,32],add:[[24,'lob',-3],[34,'heart',2.6],[56,'bow',-2],[74,'lob',2],[90,'heart',-2.8],[104,'lob',-3],[120,'bow',3],[138,'heart',2.4],[160,'lob',0],[174,'heart',-2.6],[188,'lob',3],[204,'heart',0],[216,'lob',0]],end:238,foe:1.5,more:.8,list:[
+{name:'Moonlit woods',range:[26,32],add:[[30,'arrow','bolt',2.6],[106,'shop','woods'],[166,'arrow','bolt',-2.6],[190,'arrow','ice',-2.6],[208,'shop','captains'],[222,'heart',2.4],[224,'arrow','bolt',-2.6],[24,'lob',-3],[34,'heart',2.6],[56,'bow',-2],[74,'lob',2],[90,'heart',-2.8],[104,'lob',-3],[120,'bow',3],[138,'heart',2.4],[160,'lob',0],[174,'heart',-2.6],[188,'lob',3],[204,'heart',0],[216,'lob',0]],end:238,foe:1.2,more:.3,list:[
  [0,'tip','Dodgers weave. Shoot where they are going'],[0,'dash',0,26],[4,'man',-2.5],[4,'man',2.5],[12,'dash',2],[16,'shield',-2],[20,'bow',3],[26,'dash',-2],[28,'dash',2],
  [38,'wall',-3.4],[38,'hide',-3.4],[40,'wall',3.4],[40,'hide',3.4],[46,'bomb',0],[47,'dash',-2.5],[48,'dash',2.5],
  [62,'shop','dodgers'],
@@ -120,7 +127,7 @@ const LEVELS=[{name:'Meadow village',range:[23,28],add:[[104,'heart',-2.8],[172,
  [150,'big',-2.5],[151,'dash',1],[153,'dash',-1],[162,'wall',0],[162,'hide',-.8],[162,'hide',.8],[164,'bow',-4],[166,'bow',4],
  [180,'dash',-2],[181,'dash',2],[182,'dash',0],[184,'shield',-1.5],[184,'shield',1.5],[196,'big',2],[198,'bomb',-2],
  [212,'tip','The night captain!'],[212,'boss',0],[214,'bow',-3.6],[214,'bow',3.6],[220,'dash',-2],[224,'dash',2]]},
-{name:'Fire mountain',range:[27,33],add:[[20,'lob',3],[36,'heart',-2.6],[44,'lob',0],[64,'heart',2.8],[88,'lob',-2.5],[92,'lob',2.5],[108,'heart',0],[124,'bow',-3],[138,'heart',-2.8],[142,'lob',3],[156,'lob',-3],[180,'heart',2.6],[186,'lob',0],[206,'bow',-3],[210,'lob',3],[226,'heart',-2.6],[228,'heart',2.6],[236,'lob',-3],[244,'lob',3]],end:262,foe:1.62,more:1,list:[
+{name:'Fire mountain',range:[27,33],add:[[34,'shop','gate'],[110,'shop','ambush'],[156,'shop','lava'],[228,'shop','throne'],[20,'lob',3],[36,'heart',-2.6],[44,'lob',0],[64,'heart',2.8],[88,'lob',-2.5],[92,'lob',2.5],[108,'heart',0],[124,'bow',-3],[138,'heart',-2.8],[142,'lob',3],[156,'lob',-3],[180,'heart',2.6],[186,'lob',0],[206,'bow',-3],[210,'lob',3],[226,'heart',-2.6],[228,'heart',2.6],[236,'lob',-3],[244,'lob',3]],end:262,foe:1.22,more:.3,list:[
  [0,'tip','The last fortress. Everyone is here'],[0,'shield',0,26],[2,'man',-2.4],[2,'man',2.4],[8,'bomb',0],[12,'bow',-3],[14,'dash',2],[16,'dash',-2],[24,'big',0],[28,'bow',3],
  [38,'run',-2],[39,'run',0],[40,'run',2],[46,'wall',-3.4],[46,'hide',-3.4],[48,'bomb',2.5],[49,'shield',3.2],[54,'dash',0],[56,'bow',0],
  [70,'shop','siege'],
@@ -142,8 +149,8 @@ const KIND={man:{v:1.1,h:2.3,pts:10},run:{v:3.4,h:1.9,pts:15},
 
 /* ---------- progress: which levels are open, and the upgrades each one starts with ---------- */
 const PROG={open:0,kits:[]};try{const o=JSON.parse(PG.store.getItem('bow-progress')||'{}');if(o.open>=0&&o.open<LEVELS.length)PROG.open=o.open|0;if(Array.isArray(o.kits))PROG.kits=o.kits}catch(e){}
-const KITS=[{},{fire:1,ice:1,steel:1,triple:1},{fire:1,ice:1,bolt:1,steel:1,triple:1,blast:1},{fire:1,ice:2,bolt:1,steel:1,triple:1,blast:1,cart:1},{fire:2,ice:2,bolt:2,steel:1,triple:1,blast:1,cart:1}]; // for a level opened without playing the one before
-const kit=i=>{const k=noUps(),o=i&&PROG.kits[i]||KITS[i];for(const u in k)k[u]=clamp(+o[u]||0,0,UPS[u][2]);return k};
+const KITS=[{},{steel:1,blast:1},{steel:1,blast:1,aim:1},{steel:1,blast:1,aim:1,cart:1},{steel:1,blast:2,aim:1,cart:1}]; // for a level opened without playing the one before
+const kit=i=>{const k=noUps(),o=i&&PROG.kits[i]||KITS[i];for(const u in k)k[u]=clamp(+o[u]||0,0,UPS[u][2]);return kept(k)};
 const openTo=()=>S.all?LEVELS.length-1:PROG.open;
 function chips(){$('levels').innerHTML=LEVELS.map((l,i)=>i<=openTo()?`<button data-l="${i}" aria-pressed="${i===L}" aria-label="Level ${i+1}, ${l.name}">${i+1}</button>`:`<button disabled aria-label="Level ${i+1}, locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg></button>`).join('')}
 function setLevel(i){L=i;LEVEL=LEVELS[i].list;END=LEVELS[i].end;dress(i);chips()}
@@ -151,9 +158,12 @@ function setLevel(i){L=i;LEVEL=LEVELS[i].list;END=LEVELS[i].end;dress(i);chips()
 /* ---------- state ---------- */
 let W=0,H=0,mode='menu',paused=false,D,next,things,arrows,bits,texts,hearts,score,safe,shots,hits,combo,best,longest,clock,
  pull=0,want=0,aim=0,bend=0,drag=null,cool=0,plan=null,zoom=1,cam={k:0,x:0,y:0},shake=0,slow=0,flash=0,tipT=0,bob=0,late=[],fires=[],zaps=[],darts=[],bot=0,saved=null,carry=5;
-function reset(){D=0;next=0;things=[];arrows=[];bits=[];texts=[];late=[];fires=[];zaps=[];darts=[];U=noUps();redress();hearts=X.hearts;score=0;safe=0;shots=hits=combo=best=longest=clock=0;pull=want=aim=0;setBend(0);drag=null;plan=null;hud()}
+function reset(){D=0;next=0;things=[];arrows=[];bits=[];texts=[];late=[];fires=[];zaps=[];darts=[];U=noUps();unload();hearts=X.hearts;score=0;safe=0;shots=hits=combo=best=longest=clock=0;pull=want=aim=0;setBend(0);drag=null;plan=null;hud()}
 const HEART='<svg viewBox="0 0 26 26"><path d="M13 23C3 15 2 11 2 8a5.500 5.500 0 0 1 11-1.500A5.500 5.500 0 0 1 24 8c0 3-1 7-11 15z"/></svg>';
 function hud(){$('hearts').innerHTML=Array.from({length:X.hearts},(_,i)=>i<hearts?HEART:HEART.replace('<svg','<svg class="off"')).join('');$('score').textContent=score}
+function load(k){U=kept(U);U[k]=UPS[k][2];power={k,t:HOLD};$('pow').querySelector('svg').innerHTML=UPS[k][3];$('pow').hidden=false;timer();redress()}
+function unload(){U=kept(U);power=null;$('pow').hidden=true;redress()}
+function timer(){const q=$('pow');q.querySelector('b').textContent=Math.ceil(power.t)+' s';q.firstChild.style.transform=`scaleX(${power.t/HOLD})`;q.classList.toggle('low',power.t<4)}
 function tip(t){$('tip').textContent=t;$('tip').classList.add('on');tipT=3.6}
 function setBend(b){bend=b;$('bl').setAttribute('aria-pressed',b<0);$('br').setAttribute('aria-pressed',b>0)}
 $('bl').onclick=()=>setBend(bend<0?0:-1);$('br').onclick=()=>setBend(bend>0?0:1);
@@ -202,13 +212,16 @@ function boom(x,y,z,r,big){
 function gain(n,e,y){if(e.z>20)n+=5;score+=n;const big=n>=50;texts.push({t:'+'+n,x:e.x+rnd(-.3,.3),y,z:e.z,c:n>=50?'#ff8adf':n>=20?'#7df3ff':'#ffd23f',s:big?1.9:n>=20?1.4:1.2,a:0,pts:true});
  const q=$('score');q.style.transform='scale(1.3)';setTimeout(()=>q.style.transform='',110);hud()}
 // at each upgrade stop two balloons bring a crate each; shooting one keeps it and lets the other go
-function bring(stop){const[line,list]=STOPS[stop],set=next,open=k=>U[k]<UPS[k][2],two=[...new Set([...list,...Object.keys(UPS)])].filter(k=>open(k)&&(k!=='triple'||list.includes(k))).slice(0,2);
- saved={D,next:next-1,U:{...U},score,shots,hits,best,longest};if(!two.length)return;
- tip(line+(two.length>1?' Shoot one balloon to take its upgrade.':' Shoot the balloon to take its upgrade.'));two.forEach((up,i)=>{spawn('gift',two.length>1?(i?2.7:-2.7):0,i?27:24);Object.assign(things[things.length-1],{up,set})})}
+function bring(stop){const[line,list]=STOPS[stop],set=next,keep=Object.keys(UPS).filter(k=>!isArrow(k)&&U[k]<UPS[k][2]),arrow=isArrow(list[0])||!keep.length;
+ const two=[...new Set([...list,...keep,...ARROWS])].filter(k=>arrow?isArrow(k):keep.includes(k)).slice(0,2);
+ saved={D,next:next-1,U:kept(U),score,shots,hits,best,longest};
+ tip(line+(arrow?` Shoot a balloon for ${HOLD} seconds of its arrows.`:two.length>1?' Shoot one balloon to keep its upgrade.':' Shoot the balloon to keep its upgrade.'));two.forEach((up,i)=>gift(up,set,two.length>1?(i?2.7:-2.7):0,i?27:24))}
+function gift(up,set,x,z){spawn('gift',x,z);Object.assign(things[things.length-1],{up,set})}
 function take(e){e.dead=true;const y=e.k==='gift'?1.6:1;puff(e.x,y,e.z,22,{up:10});puff(e.x,y,e.z,8,{k:'spark',s:9,up:9});fx.up();
  if(e.k==='heart'){if(hearts<X.hearts){hearts++;say('+1 heart',e.x,2.2,e.z,'#ff8f86',1.3)}else gain(50,e,1.8);hud();return}
  for(const o of things)if(o!==e&&o.set===e.set&&!o.dead){o.dead=true;puff(o.x,3,o.z,8)}
- U[e.up]++;if(e.up==='cart')hearts=Math.min(X.hearts,hearts+1);redress();hud();say(UPS[e.up][0]+'!',e.x,3.4,e.z,'#ffd23f',1.3);tip(UPS[e.up][0]+': '+(U[e.up]>1&&UPS[e.up][4]||UPS[e.up][1]))}
+ if(isArrow(e.up)){load(e.up);say(UPS[e.up][0]+'!',e.x,3.4,e.z,'#ffd23f',1.3);tip(UPS[e.up][0]+` for ${HOLD} seconds. `+UPS[e.up][1]);return}
+ U[e.up]++;if(e.up==='cart')hearts=Math.min(X.hearts,hearts+1);redress();hud();say(UPS[e.up][0]+'!',e.x,3.4,e.z,'#ffd23f',1.3);tip(UPS[e.up][0]+': '+UPS[e.up][1])}
 function smash(e){
  if(e.dead)return 0;
  if(e.K.get){take(e);return 0}
@@ -251,7 +264,8 @@ cv.addEventListener('pointerup',e=>drop(e,true));cv.addEventListener('pointercan
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(/INPUT/.test(e.target.tagName)||e.repeat)return;const k=e.key.toLowerCase();if(k==='a')$('bl').click();else if(k==='d')$('br').click();else if(k==='s')setBend(0);else if(k==='p'&&mode==='play')hold(!paused)});
 function release(){drag=null;want=pull=0;plan=null;cv.classList.remove('pull')}
-function card(t,m,b,st=''){$('again').hidden=true;$('ttl').textContent=t;$('msg').textContent=m;$('play').textContent=b;$('stats').innerHTML=st;$('levels').hidden=mode==='play';chips();$('card').hidden=false}
+const start=[$('ttl').textContent,$('msg').textContent];
+function card(t,m,b,st=''){$('again').hidden=true;if($('exit'))$('exit').hidden=mode!=='play';$('ttl').textContent=t;$('msg').textContent=m;$('play').textContent=b;$('stats').innerHTML=st;$('levels').hidden=mode==='play';chips();$('card').hidden=false}
 function hold(p){if(mode!=='play')return;if(p!==paused)PG.send(p?'level_paused':'level_resumed',{level:String(L+1)});paused=p;if(p){drag=null;want=pull=0;plan=null;cv.classList.remove('pull');card('Paused','The knights are waiting.','Keep playing')}else $('card').hidden=true}
 $('pau').onclick=()=>hold(!paused);
 $('open').onclick=()=>{hold(true);$('tune').classList.add('on');$('copied').textContent=''};
@@ -263,9 +277,11 @@ let waiting=false;$('play').onclick=async()=>{audio();if(waiting)return;if(mode=
  hearts=from?(L?3:X.hearts):on?clamp(carry,3,X.hearts):X.hearts;redress();hud();PG.send('level_started',{level:String(L+1)})};
 $('levels').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||mode==='play')return;saved=null;setLevel(+b.dataset.l);reset();mode='menu';card('Level '+(L+1),LEVELS[L].name,'Play')};
 $('again').onclick=()=>{saved=null;$('play').click()};
+// only pages that have the button can leave a run; opened levels stay open
+if($('exit'))$('exit').onclick=()=>{release();paused=false;saved=null;reset();mode='menu';card(...start,'Play')};
 function finish(win){PG.send(win?'level_completed':'level_failed',{level:String(L+1)});const last=L===LEVELS.length-1;carry=hearts;mode=win?'won':'lost';if(win&&L<LEVELS.length-1){PROG.open=Math.max(PROG.open,L+1);PROG.kits[L+1]={...U};try{PG.store.setItem('bow-progress',JSON.stringify(PROG))}catch(e){}}drag=null;pull=want=0;plan=null;cv.classList.remove('pull');win?fx.win():fx.lose();if(win)for(let i=-3;i<4;i++)puff(i*1.3,2,8,16,{up:12});
  const st=[[score,'points'],[shots?Math.round(hits/shots*100)+'%':'0%','shots on target'],[Math.round(longest)+' m','longest hit']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
- setTimeout(()=>{if(mode==='won'||mode==='lost')card(win?last?'You won the war!':'Level '+(L+1)+' clear!':'They got through',win?last?'All five fortresses are yours.':`Next is the ${LEVELS[L+1].name.toLowerCase()}. You keep your upgrades and your ${hearts===1?'last heart':hearts+' hearts'}.`:saved?`Start again from the last balloons${L?', with three hearts':''}.`:'Try quick short pulls when they get close.',!win&&saved?'Retry from the balloons':win&&!last?'Next level':'Play again',st);$('again').hidden=win||!saved},win?1300:700)}
+ setTimeout(()=>{if(mode==='won'||mode==='lost')card(win?last?'You won the war!':'Level '+(L+1)+' clear!':'They got through',win?last?'All five fortresses are yours.':`Next is the ${LEVELS[L+1].name.toLowerCase()}. You keep your lasting upgrades and your ${hearts===1?'last heart':hearts+' hearts'}.`:saved?`Start again from the last balloons${L?', with three hearts':''}.`:'Try quick short pulls when they get close.',!win&&saved?'Retry from the balloons':win&&!last?'Next level':'Play again',st);$('again').hidden=win||!saved},win?1300:700)}
 
 /* ---------- update ---------- */
 function ouch(n){if(safe>0||mode!=='play')return;hearts-=n;safe=.7;flash=1;combo=0;fx.hurt();if(!S.calm)shake=1;hud();if(hearts<=0)finish(false)}
@@ -276,8 +292,8 @@ function step(dt){
   if(!things.length)for(const[x,z]of[[-2.500,22],[0,27],[2.600,24]])spawn('man',x,z);
   bot+=dt;const c=bot%2.2,t=things.reduce((a,e)=>!a||e.z<a.z?e:a,null);want=c<1.5&&t?clamp((t.z-6)/(X.reach-5),.1,1):0;if(t)aim=mix(aim,Math.atan2(t.x,t.z),.08);
   if(c>=1.5&&pull>.05&&plan){fire();shots=0;pull=0}}
- if(mode==='play'){clock+=dt;
-  while(next<LEVEL.length&&D>=LEVEL[next][0]){const l=LEVEL[next++];if(l[1]==='shop'){bring(l[2]);continue}l[1]==='tip'?tip(l[2]):spawn(l[1],l[2],l[3]);
+ if(mode==='play'){clock+=dt;if(power){power.t-=dt;if(power.t<=0){fx.pop(0);unload()}else timer()}
+  while(next<LEVEL.length&&D>=LEVEL[next][0]){const l=LEVEL[next++];if(l[1]==='shop'){bring(l[2]);continue}if(l[1]==='arrow'){gift(l[2],next,l[3],33);continue}l[1]==='tip'?tip(l[2]):spawn(l[1],l[2],l[3]);
    // later levels bring extra knights right behind the listed ones
    if(/^(man|run|shield|bomb|dash|bow|lob)$/.test(l[1])&&hash(next+.4)<LEVELS[L].more){const x=l[2]+(l[2]>0?-1:1)*(1.3+hash(next)*1.4);spawn(KIND[l[1]].far&&L<3?'man':l[1],x,(l[3]||FAR)+2+hash(next+.2)*2)}}
   if(next>=LEVEL.length&&!late.length&&!things.some(e=>!e.dead&&!e.K.obj))finish(true)}
@@ -668,7 +684,7 @@ glow.intensity=light;
  if(plan){const e=at(plan,h?plan.end:1),q=P(e.x,0,e.z);if(ok)label(Math.round(plan.d)+' m',q[0],q[1]+Math.max(20,X.blast*q[2]*.25+20),17,'#fff');
   if(h&&!ok){const v=P(e.x,e.y,e.z),m=9;for(const[w,c]of[[8,INK],[4,'#fff']]){g.lineCap='round';g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(v[0]-m,v[1]-m);g.lineTo(v[0]+m,v[1]+m);g.moveTo(v[0]+m,v[1]-m);g.lineTo(v[0]-m,v[1]+m);g.stroke()}}}
  for(const e of things)if(e.K.big&&!e.dead){const q=P(e.x,e.K.h+.9,e.z),r=Math.max(5,q[2]*.2);for(let i=0;i<e.K.hp;i++){g.beginPath();g.arc(q[0]+(i-(e.K.hp-1)/2)*r*2.5,q[1],r,0,TAU);g.fillStyle=i<e.hp?'#e8402f':'#fff';g.fill();g.lineWidth=2.5;g.strokeStyle=INK;g.stroke()}}
- for(const e of things)if(e.up&&!e.dead&&e.z>3){const q=P(e.x,0,e.z);if(e.age>.8)label(UPS[e.up][0],clamp(q[0],62,W-62),q[1]+4,Math.max(15,Math.min(24,q[2]*.55)),'#fff')}
+ for(const e of things)if(e.up&&!e.dead&&e.z>3){const q=P(e.x,0,e.z);if(e.age>.8){const x=clamp(q[0],62,W-62),k=Math.max(15,Math.min(24,q[2]*.55));label(UPS[e.up][0],x,q[1]+4,k,'#fff');label(isArrow(e.up)?HOLD+' s':'Keep it',x,q[1]+4+k*1.15,k,'#ffd23f')}}
  for(const e of things)if(!e.dead&&e.load>e.K.far-1.3&&held(e)){const q=P(e.x,e.K.h+(e.k==='lob'?1.3:.7),e.z);label('!',q[0],q[1],Math.max(30,q[2]*.9),'#ff5a46')}
  for(const z of zaps){const a=P(z.from.x,z.from.y,z.from.z),b=P(z.to.x,z.to.y,z.to.z),k=1-z.a/.32;g.lineCap=g.lineJoin='round';for(const[w,c]of[[15,'#ffe94a55'],[7,'#ffd21f'],[3,'#fff']]){g.strokeStyle=c;g.lineWidth=w*k;g.beginPath();g.moveTo(a[0],a[1]);for(let i=1;i<7;i++){const t=i/7,j=Math.sin(i*12.9+Math.floor(z.a*30)*7.1)*13;g.lineTo(mix(a[0],b[0],t)+j*.5,mix(a[1],b[1],t)+j)}g.lineTo(b[0],b[1]);g.stroke()}}
  for(const t of texts){const q=P(t.x,t.y+(t.pts?1-(1-t.a)**3:t.a)*1.4,Math.max(1,t.z));g.globalAlpha=Math.min(1,(1-t.a)*3);label(t.t,clamp(q[0],70,W-70),q[1],Math.max(20,q[2]*.8)*t.s*Math.min(1,.5+t.a*5),t.c);g.globalAlpha=1}

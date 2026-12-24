@@ -39,6 +39,9 @@ button svg{display:block;margin:auto}
 .bend{position:absolute;bottom:18px;width:84px;height:84px;border-radius:26px;font-size:14px;line-height:1.1;padding:6px}
 #bl{left:14px}#br{right:14px}
 .bend[aria-pressed=true]{background:var(--sun)}
+#pow{position:absolute;top:64px;right:12px;min-width:96px;height:38px;padding:0 12px 0 6px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 4px 0 #2a174855;pointer-events:none}
+#pow[hidden]{display:none}#pow i{position:absolute;inset:0;background:var(--sun);transform-origin:left}#pow svg{position:relative;width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#pow b{position:relative;font:400 21px/1 "Lilita One",sans-serif}
+#pow.low i{background:#ff8f86}
 #card{position:absolute;inset:0;display:grid;place-items:end center;padding:16px 16px 7vh;pointer-events:none}
 #card[hidden]{display:none}#stage:has(#card:not([hidden])) .bend{visibility:hidden}
 #box{pointer-events:auto;background:var(--paper);border-radius:26px;padding:22px 24px 24px;width:min(400px,100%);text-align:center;box-shadow:0 8px 0 #2a174866}
@@ -61,7 +64,7 @@ button svg{display:block;margin:auto}
 #copied{font-size:14px;min-height:1.4em;margin:10px 0 0;user-select:text;-webkit-user-select:text}
 #levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 16px}#levels[hidden]{display:none}
 #levels button{padding:0;min-height:52px;font-size:22px;background:var(--soft)}#levels button[aria-pressed=true]{background:var(--sun)}#levels button:disabled{opacity:.55;cursor:default}#levels svg{width:20px;height:20px;display:block;margin:auto}
-#again{display:block;margin:12px auto 0;background:var(--soft)}#again[hidden]{display:none}
+#again{display:block;margin:12px auto 0;background:var(--soft)}#again[hidden]{display:none}#exit{display:block;margin:12px auto 0;padding:0 18px;background:var(--soft)}#exit[hidden]{display:none}
 @media(min-width:900px){#open,#close{display:none}}
 @media(max-width:899px){#tune{position:absolute;left:0;right:0;bottom:0;width:auto;height:auto;max-height:78%;border-radius:24px 24px 0 0;display:none;z-index:5;box-shadow:0 -6px 0 #2a174855}#tune.on{display:block}}
 @media(max-height:560px){#box{padding:14px 18px}#box h1{font-size:28px}.bend{width:70px;height:70px}}
@@ -77,10 +80,11 @@ button svg{display:block;margin:auto}
     <button id="pau" aria-label="Pause"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
     <button id="open" style="padding:0 14px">Tune</button>
   </div>
+  <div id="pow" hidden><i></i><svg viewBox="0 0 56 56" aria-hidden="true"></svg><b></b></div>
   <div id="tip" role="status"></div>
   <button class="bend" id="bl" aria-pressed="false"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 34Q2 22 23 7M13 6l11 0 0 11"/></svg>Bend left<kbd>(A)</kbd></button>
   <button class="bend" id="br" aria-pressed="false"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 34Q36 22 15 7M25 6l-11 0 0 11"/></svg>Bend right<kbd>(D)</kbd></button>
-  <div id="card"><div id="box"><h1 id="ttl">Bowstrike</h1><p id="msg">Pull down anywhere, aim, and let go. A longer pull shoots farther and widens the view.</p><div id="stats"></div><div id="levels" role="group" aria-label="Levels"></div><button class="go" id="play">Play</button><button id="again" hidden>Restart this level</button></div></div>
+  <div id="card"><div id="box"><h1 id="ttl">Bowstrike</h1><p id="msg">Pull down anywhere, aim, and let go. A longer pull shoots farther and widens the view.</p><div id="stats"></div><div id="levels" role="group" aria-label="Levels"></div><button class="go" id="play">Play</button><button id="again" hidden>Restart this level</button><button id="exit" hidden>Exit to start screen</button></div></div>
 </main>
 <aside id="tune" aria-label="Tuning">
   <header><h2>Tune the feel</h2><button id="close" style="padding:0 16px">Done</button></header>
