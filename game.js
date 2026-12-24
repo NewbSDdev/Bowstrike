@@ -108,11 +108,11 @@ const LEVELS=[{name:'Meadow village',range:[23,28],add:[[108,'arrow','triple',-2
  [146,'shield',-3],[146,'shield',0],[146,'shield',3],[149,'keg',-1.5],[149,'keg',1.5],[152,'bomb',0],
  [166,'run',-3],[168,'run',3],[170,'bomb',-1],[172,'bomb',1],[182,'wall',3.4],[182,'hide',3.4],[184,'wall',-3.4],[184,'hide',-3.4],
  [198,'tip','The caravan captain and his bombers!'],[198,'boss',0],[202,'bomb',-3.5],[206,'bomb',3.5],[212,'man',-2.5],[212,'man',2.5]]},
-{name:'Frozen pass',range:[23,28],add:[[6,'arrow','triple',2.6],[38,'arrow','triple',-2.6],[72,'arrow','triple',2.6],[104,'shop','ambush'],[124,'arrow','triple',2.6],[164,'arrow','triple',-2.6],[186,'shop','pass'],[208,'arrow','triple',2.6],[30,'heart',3],[74,'tip','Bomb throwers! Shoot the bombs before they roll into you'],[74,'lob',0],[104,'heart',-2.6],[106,'lob',3],[132,'lob',-2],[158,'heart',2.6],[176,'lob',2.5],[180,'heart',-3],[196,'lob',0],[210,'heart',2.8]],end:232,foe:1.18,more:.4,list:[
+{name:'Frozen pass',range:[23,28],add:[[6,'arrow','triple',2.6],[38,'arrow','triple',-2.6],[72,'arrow','triple',2.6],[104,'shop','ambush'],[124,'arrow','triple',2.6],[164,'arrow','triple',-2.6],[186,'shop','pass'],[208,'arrow','triple',2.6],[30,'heart',3],[74,'tip','Bomb throwers! Shoot the bombs before they roll into you'],[74,'lob',0],[104,'heart',-2.6],[132,'lob',-2],[158,'heart',2.6],[176,'lob',2.5],[180,'heart',-3],[196,'lob',0],[210,'heart',2.8]],end:232,foe:.89,more:.3,list:[
  [0,'tip','Archers stay back and keep shooting. Pull long to reach them'],[0,'bow',0,26],[4,'man',-2],[4,'man',2],[14,'bow',-3],[18,'shield',1.5],[22,'man',-2.6],[23,'man',-1.4],
  [34,'run',0],[36,'run',2.5],[38,'bow',3],[46,'bomb',-1],[47,'man',-2.2],[47,'man',.4],
  [62,'shop','archers'],
- [66,'wall',0],[66,'hide',0],[68,'bow',-3.5],[70,'bow',3.5],[82,'shield',-2],[82,'shield',2],[85,'bow',0],[96,'run',-3],[97,'run',3],[98,'run',0],
+ [66,'wall',0],[66,'hide',0],[70,'bow',3.5],[82,'shield',-2],[84,'man',2],[96,'run',-3],[98,'run',2],
  [110,'fence',0],[112,'man',-1.6],[112,'man',0],[112,'man',1.6],[114,'bomb',-.8],[116,'bow',4],[126,'wall',-3.4],[126,'hide',-3.4],[128,'bow',2.5],
  [142,'shop','giant'],
  [146,'tip','A giant! Three hits bring it down'],[146,'big',0],[150,'man',-3],[150,'man',3],[162,'shield',-2.5],[164,'bow',2.8],[166,'bow',-3.6],[172,'run',0],
