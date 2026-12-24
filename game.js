@@ -80,63 +80,63 @@ document.addEventListener('click',e=>{if(e.target.closest('button'))play('click'
 
 /* ---------- level: [cart metres, what, x, z], or [cart metres, 'arrow', kind, x] ---------- */
 const V=2.6, FAR=40;
-const LEVELS=[{name:'Meadow village',range:[23,28],add:[[108,'arrow','triple',-2.5],[104,'heart',-2.8],[172,'heart',2.6],[194,'heart',0]],end:222,foe:.8,list:[
- [0,'tip','Pull down, aim, and let go'],[0,'man',0,17],[0,'man',-2.4,24],[0,'man',2.4,27],
- [18,'man',-1.5],[18,'man',1.5],[21,'keg',0],[22,'man',.8],[22,'man',-.8],
- [36,'tip','Pull longer to reach the far ones'],[36,'man',-4],[37,'man',-2.6],[37,'keg',-3.2],[39,'man',3.5],
+const LEVELS=[{name:'Meadow village',range:[23,28],add:[[108,'arrow','triple',-2.5],[104,'heart',-2.8],[172,'heart',2.6],[194,'heart',0]],end:222,foe:.68,list:[
+ [0,'tip','Pull down, aim, and let go'],[0,'man',0,17],[0,'man',2.4,27],
+ [21,'keg',0],[22,'man',.8],[22,'man',-.8],
+ [36,'tip','Pull longer to reach the far ones'],[37,'man',-2.6],[37,'keg',-3.2],[39,'man',3.5],
  [48,'shop','runners'],
  [52,'fence',0],[56,'man',-2],[56,'man',2],
- [68,'tip','Runners! Use quick, short pulls'],[68,'run',0],[70,'run',-3],[72,'run',3],
+ [68,'tip','Runners! Use quick, short pulls'],[68,'run',0],[72,'run',3],
  [84,'shop','shields'],
  [88,'tip','Two straight hits break a shield, or bend around it'],[88,'shield',0],[96,'shield',-2.5],
  [108,'shield',2],[109,'keg',2.8],[110,'man',3.4],
  [120,'tip','Bend around the walls'],[120,'wall',-3.4],[120,'hide',-3.4],[128,'wall',3.4],[128,'hide',3.4],
  [138,'shop','crowd'],
- [142,'fence',0],[144,'run',-2],[146,'run',2],[148,'shield',0],
- [164,'man',-3],[164,'man',-1.8],[165,'keg',-2.4],[165,'man',-.6],[166,'man',.6],[166,'man',1.8],[167,'keg',2.4],[167,'man',3],[169,'run',0],
+ [142,'fence',0],[146,'run',2],[148,'shield',0],
+ [164,'man',-3],[164,'man',-1.8],[165,'keg',-2.4],[167,'keg',2.4],[169,'run',0],
  [176,'wall',-3.4],[176,'hide',-4],[176,'hide',-2.8],[190,'shield',-3],[190,'shield',3],
  [202,'shop','captain'],
  [206,'tip','The captain! Break the shield or bend around it'],[206,'boss',0],[212,'run',-3],[216,'run',3]]},
-{name:'Golden desert',range:[24,29],add:[[30,'arrow','ice',2.6],[108,'arrow','fire',-2.4],[178,'arrow','triple',-2.6],[40,'heart',-2.6],[92,'tip','Archers! They shoot from far away, so get them first'],[92,'bow',2.5],[118,'heart',2.6],[136,'bow',-3],[160,'bow',3],[178,'heart',0],[196,'bow',-3.5],[204,'heart',3]],end:226,foe:1.2,more:.65,list:[
- [0,'tip','Bombers! Hit them close to their friends'],[0,'bomb',0,25],[0,'man',-1.5,26],[0,'man',1.5,26],[10,'shield',-2.5],[14,'man',2.5],[15,'man',3.6],
- [26,'bomb',-2.5],[26,'man',-3.6],[27,'man',-1.4],[32,'run',2],[34,'run',-1],[42,'wall',3.4],[42,'hide',3.4],[46,'shield',-2],[48,'man',-3.2],
+{name:'Golden desert',range:[24,29],add:[[30,'arrow','ice',2.6],[108,'arrow','fire',-2.4],[178,'arrow','triple',-2.6],[40,'heart',-2.6],[92,'tip','Archers! They shoot from far away, so get them first'],[92,'bow',2.5],[118,'heart',2.6],[136,'bow',-3],[160,'bow',3],[178,'heart',0],[196,'bow',-3.5],[204,'heart',3]],end:226,foe:.96,more:.52,list:[
+ [0,'tip','Bombers! Hit them close to their friends'],[0,'bomb',0,25],[0,'man',-1.5,26],[10,'shield',-2.5],[15,'man',3.6],
+ [26,'man',-3.6],[27,'man',-1.4],[32,'run',2],[34,'run',-1],[42,'wall',3.4],[42,'hide',3.4],[46,'shield',-2],[48,'man',-3.2],
  [62,'shop','bombers'],
- [66,'bomb',-3],[66,'bomb',3],[68,'man',-1.8],[68,'man',1.8],[69,'man',0],[80,'fence',0],[82,'shield',-1.3],[82,'shield',1.3],[84,'bomb',0],
- [98,'wall',-3.4],[98,'hide',-4],[98,'hide',-2.8],[100,'bomb',2.5],[104,'run',1],[106,'run',-1],[108,'run',3],
- [122,'man',-4],[122,'man',-3],[123,'bomb',-3.5],[124,'man',4],[124,'man',3],[125,'bomb',3.5],[127,'shield',0],
+ [66,'bomb',3],[68,'man',1.8],[69,'man',0],[80,'fence',0],[82,'shield',-1.3],[82,'shield',1.3],[84,'bomb',0],
+ [98,'wall',-3.4],[98,'hide',-4],[98,'hide',-2.8],[100,'bomb',2.5],[106,'run',-1],[108,'run',3],
+ [122,'man',-4],[122,'man',-3],[125,'bomb',3.5],[127,'shield',0],
  [142,'shop','caravan'],
  [146,'shield',-3],[146,'shield',0],[146,'shield',3],[149,'keg',-1.5],[149,'keg',1.5],[152,'bomb',0],
- [166,'run',-3],[168,'run',3],[170,'bomb',-1],[172,'bomb',1],[182,'wall',3.4],[182,'hide',3.4],[184,'wall',-3.4],[184,'hide',-3.4],
+ [166,'run',-3],[170,'bomb',-1],[172,'bomb',1],[182,'wall',3.4],[182,'hide',3.4],[184,'wall',-3.4],[184,'hide',-3.4],
  [198,'tip','The caravan captain and his bombers!'],[198,'boss',0],[202,'bomb',-3.5],[206,'bomb',3.5],[212,'man',-2.5],[212,'man',2.5]]},
-{name:'Frozen pass',range:[23,28],add:[[6,'arrow','triple',2.6],[38,'arrow','triple',-2.6],[72,'arrow','triple',2.6],[104,'shop','ambush'],[124,'arrow','triple',2.6],[164,'arrow','triple',-2.6],[186,'shop','pass'],[208,'arrow','triple',2.6],[30,'heart',3],[74,'tip','Bomb throwers! Shoot the bombs before they roll into you'],[74,'lob',0],[104,'heart',-2.6],[132,'lob',-2],[158,'heart',2.6],[176,'lob',2.5],[180,'heart',-3],[196,'lob',0],[210,'heart',2.8]],end:232,foe:.89,more:.3,list:[
- [0,'tip','Archers stay back and keep shooting. Pull long to reach them'],[0,'bow',0,26],[4,'man',-2],[4,'man',2],[14,'bow',-3],[18,'shield',1.5],[22,'man',-2.6],[23,'man',-1.4],
- [34,'run',0],[36,'run',2.5],[38,'bow',3],[46,'bomb',-1],[47,'man',-2.2],[47,'man',.4],
+{name:'Frozen pass',range:[23,28],add:[[6,'arrow','triple',2.6],[38,'arrow','triple',-2.6],[72,'arrow','triple',2.6],[104,'shop','ambush'],[124,'arrow','triple',2.6],[164,'arrow','triple',-2.6],[186,'shop','pass'],[208,'arrow','triple',2.6],[30,'heart',3],[74,'tip','Bomb throwers! Shoot the bombs before they roll into you'],[74,'lob',0],[104,'heart',-2.6],[132,'lob',-2],[158,'heart',2.6],[176,'lob',2.5],[180,'heart',-3],[210,'heart',2.8]],end:232,foe:.71,more:.24,list:[
+ [0,'tip','Archers stay back and keep shooting. Pull long to reach them'],[0,'bow',0,26],[4,'man',-2],[14,'bow',-3],[18,'shield',1.5],[23,'man',-1.4],
+ [34,'run',0],[38,'bow',3],[46,'bomb',-1],[47,'man',.4],
  [62,'shop','archers'],
  [66,'wall',0],[66,'hide',0],[70,'bow',3.5],[82,'shield',-2],[84,'man',2],[96,'run',-3],[98,'run',2],
- [110,'fence',0],[112,'man',-1.6],[112,'man',0],[112,'man',1.6],[114,'bomb',-.8],[116,'bow',4],[126,'wall',-3.4],[126,'hide',-3.4],[128,'bow',2.5],
+ [110,'fence',0],[112,'man',1.6],[114,'bomb',-.8],[116,'bow',4],[126,'wall',-3.4],[126,'hide',-3.4],[128,'bow',2.5],
  [142,'shop','giant'],
- [146,'tip','A giant! Three hits bring it down'],[146,'big',0],[150,'man',-3],[150,'man',3],[162,'shield',-2.5],[164,'bow',2.8],[166,'bow',-3.6],[172,'run',0],
+ [146,'tip','A giant! Three hits bring it down'],[146,'big',0],[150,'man',-3],[150,'man',3],[164,'bow',2.8],[166,'bow',-3.6],[172,'run',0],
  [184,'big',-2.2],[184,'big',2.2],[190,'bomb',0],[200,'bow',-3],[200,'bow',3],[206,'shield',0],[214,'boss',0],[218,'run',-3],[220,'run',3]]},
-{name:'Moonlit woods',range:[26,32],add:[[30,'arrow','bolt',2.6],[106,'shop','woods'],[166,'arrow','bolt',-2.6],[190,'arrow','ice',-2.6],[208,'shop','captains'],[222,'heart',2.4],[224,'arrow','bolt',-2.6],[24,'lob',-3],[34,'heart',2.6],[56,'bow',-2],[74,'lob',2],[90,'heart',-2.8],[104,'lob',-3],[120,'bow',3],[138,'heart',2.4],[160,'lob',0],[174,'heart',-2.6],[188,'lob',3],[204,'heart',0],[216,'lob',0]],end:238,foe:1.2,more:.3,list:[
- [0,'tip','Dodgers weave. Shoot where they are going'],[0,'dash',0,26],[4,'man',-2.5],[4,'man',2.5],[12,'dash',2],[16,'shield',-2],[20,'bow',3],[26,'dash',-2],[28,'dash',2],
- [38,'wall',-3.4],[38,'hide',-3.4],[40,'wall',3.4],[40,'hide',3.4],[46,'bomb',0],[47,'dash',-2.5],[48,'dash',2.5],
+{name:'Moonlit woods',range:[26,32],add:[[30,'arrow','bolt',2.6],[106,'shop','woods'],[166,'arrow','bolt',-2.6],[190,'arrow','ice',-2.6],[208,'shop','captains'],[222,'heart',2.4],[224,'arrow','bolt',-2.6],[24,'lob',-3],[34,'heart',2.6],[56,'bow',-2],[74,'lob',2],[90,'heart',-2.8],[104,'lob',-3],[120,'bow',3],[138,'heart',2.4],[160,'lob',0],[174,'heart',-2.6],[188,'lob',3],[204,'heart',0]],end:238,foe:.96,more:.24,list:[
+ [0,'tip','Dodgers weave. Shoot where they are going'],[0,'dash',0,26],[4,'man',-2.5],[12,'dash',2],[16,'shield',-2],[20,'bow',3],[28,'dash',2],
+ [38,'wall',-3.4],[38,'hide',-3.4],[40,'wall',3.4],[40,'hide',3.4],[46,'bomb',0],[48,'dash',2.5],
  [62,'shop','dodgers'],
- [66,'dash',-3],[67,'dash',0],[68,'dash',3],[78,'big',0],[80,'bow',-3.5],[82,'bow',3.5],[94,'shield',-2.6],[94,'shield',0],[94,'shield',2.6],[98,'bomb',1.2],
- [110,'fence',0],[112,'run',-2],[113,'dash',0],[114,'run',2],[124,'man',-3],[124,'man',-2],[125,'bomb',-2.5],[126,'man',3],[126,'man',2],[127,'bomb',2.5],[130,'bow',0],
+ [66,'dash',-3],[67,'dash',0],[68,'dash',3],[78,'big',0],[80,'bow',-3.5],[82,'bow',3.5],[94,'shield',0],[94,'shield',2.6],[98,'bomb',1.2],
+ [110,'fence',0],[112,'run',-2],[113,'dash',0],[114,'run',2],[125,'bomb',-2.5],[126,'man',3],[126,'man',2],[127,'bomb',2.5],
  [146,'shop','night'],
  [150,'big',-2.5],[151,'dash',1],[153,'dash',-1],[162,'wall',0],[162,'hide',-.8],[162,'hide',.8],[164,'bow',-4],[166,'bow',4],
- [180,'dash',-2],[181,'dash',2],[182,'dash',0],[184,'shield',-1.5],[184,'shield',1.5],[196,'big',2],[198,'bomb',-2],
+ [180,'dash',-2],[181,'dash',2],[182,'dash',0],[196,'big',2],[198,'bomb',-2],
  [212,'tip','The night captain!'],[212,'boss',0],[214,'bow',-3.6],[214,'bow',3.6],[220,'dash',-2],[224,'dash',2]]},
-{name:'Fire mountain',range:[27,33],add:[[34,'shop','gate'],[110,'shop','ambush'],[156,'shop','lava'],[228,'shop','throne'],[20,'lob',3],[36,'heart',-2.6],[44,'lob',0],[64,'heart',2.8],[88,'lob',-2.5],[92,'lob',2.5],[108,'heart',0],[124,'bow',-3],[138,'heart',-2.8],[142,'lob',3],[156,'lob',-3],[180,'heart',2.6],[186,'lob',0],[206,'bow',-3],[210,'lob',3],[226,'heart',-2.6],[228,'heart',2.6],[236,'lob',-3],[244,'lob',3]],end:262,foe:1.22,more:.3,list:[
- [0,'tip','The last fortress. Everyone is here'],[0,'shield',0,26],[2,'man',-2.4],[2,'man',2.4],[8,'bomb',0],[12,'bow',-3],[14,'dash',2],[16,'dash',-2],[24,'big',0],[28,'bow',3],
- [38,'run',-2],[39,'run',0],[40,'run',2],[46,'wall',-3.4],[46,'hide',-3.4],[48,'bomb',2.5],[49,'shield',3.2],[54,'dash',0],[56,'bow',0],
+{name:'Fire mountain',range:[27,33],add:[[34,'shop','gate'],[110,'shop','ambush'],[156,'shop','lava'],[228,'shop','throne'],[20,'lob',3],[36,'heart',-2.6],[44,'lob',0],[64,'heart',2.8],[92,'lob',2.5],[108,'heart',0],[124,'bow',-3],[138,'heart',-2.8],[142,'lob',3],[180,'heart',2.6],[186,'lob',0],[206,'bow',-3],[226,'heart',-2.6],[228,'heart',2.6],[236,'lob',-3],[244,'lob',3]],end:262,foe:.98,more:.24,list:[
+ [0,'tip','The last fortress. Everyone is here'],[0,'shield',0,26],[2,'man',-2.4],[2,'man',2.4],[8,'bomb',0],[12,'bow',-3],[14,'dash',2],[24,'big',0],[28,'bow',3],
+ [38,'run',-2],[39,'run',0],[46,'wall',-3.4],[46,'hide',-3.4],[48,'bomb',2.5],[49,'shield',3.2],[54,'dash',0],[56,'bow',0],
  [70,'shop','siege'],
- [74,'shield',-3],[74,'shield',-1],[74,'shield',1],[74,'shield',3],[78,'bomb',-2],[79,'bomb',2],[82,'bow',-4],[84,'bow',4],[96,'big',-2.4],[96,'big',2.4],[100,'dash',0],[102,'dash',2],
- [114,'fence',0],[116,'run',-3],[117,'run',-1],[118,'run',1],[119,'run',3],[128,'wall',3.4],[128,'hide',2.8],[128,'hide',4],[130,'wall',-3.4],[130,'hide',-2.8],[130,'hide',-4],[134,'bow',0],
- [146,'boss',0],[150,'bomb',-3],[152,'bomb',3],[160,'man',-3],[160,'man',-1.8],[161,'keg',-2.4],[160,'man',3],[160,'man',1.8],[161,'keg',2.4],[164,'dash',0],[172,'big',0],[174,'bow',-3.5],[176,'bow',3.5],
+ [74,'shield',-1],[74,'shield',1],[74,'shield',3],[79,'bomb',2],[82,'bow',-4],[84,'bow',4],[96,'big',-2.4],[96,'big',2.4],[100,'dash',0],[102,'dash',2],
+ [114,'fence',0],[117,'run',-1],[118,'run',1],[119,'run',3],[128,'wall',3.4],[128,'hide',2.8],[128,'hide',4],[130,'wall',-3.4],[130,'hide',-2.8],[130,'hide',-4],[134,'bow',0],
+ [146,'boss',0],[150,'bomb',-3],[152,'bomb',3],[160,'man',-3],[160,'man',-1.8],[161,'keg',-2.4],[160,'man',3],[160,'man',1.8],[161,'keg',2.4],[172,'big',0],[174,'bow',-3.5],[176,'bow',3.5],
  [194,'shop','king'],
- [198,'dash',-2],[199,'dash',2],[202,'shield',-2],[202,'shield',2],[212,'big',-3],[214,'bomb',2],[216,'bow',3.6],
- [232,'tip','The king! Break his shield, then hit him five times'],[232,'king',0],[238,'run',-3],[240,'run',3],[246,'bomb',-2.5],[250,'bow',3.5],[254,'dash',0]]}];
+ [198,'dash',-2],[199,'dash',2],[212,'big',-3],[214,'bomb',2],[216,'bow',3.6],
+ [232,'tip','The king! Break his shield, then hit him five times'],[232,'king',0],[238,'run',-3],[246,'bomb',-2.5],[250,'bow',3.5],[254,'dash',0]]}];
 // far attackers and things to collect are listed apart, then joined in the order they appear
 for(const l of LEVELS)l.list=[...l.list,...l.add].sort((a,b)=>a[0]-b[0]);
 let L=0,LEVEL=LEVELS[0].list,END=LEVELS[0].end;
