@@ -44,7 +44,7 @@ const ARROWS=['fire','ice','bolt','triple'],HOLD=15,isArrow=k=>ARROWS.includes(k
 // each stop offers either two kinds of arrow or two upgrades to keep
 const STOPS={runners:['Runners are next. They come fast.',['fire','ice']],shields:['Shields are next. Two straight hits break one.',['steel','cart']],
  bombers:['Bombers are next. Set them off near their friends.',['triple','bolt']],caravan:['The caravan guard is next.',['blast','aim','steel']],
- archers:['Archers are next. They shoot from far away.',['aim','blast','steel']],giant:['A giant is next. It takes three hits.',['fire','ice']],
+ archers:['Archers are next. They shoot from far away.',['aim','blast','steel']],giant:['A giant is next. It takes three hits.',['triple','ice']],
  dodgers:['Dodgers are next. They weave from side to side.',['ice','triple']],night:['The night captain is next.',['cart','blast','steel']],
  siege:['The fortress guard is next, all together.',['triple','fire']],king:['The king is next. His shield is huge.',['steel','blast','cart']],
  ambush:['An ambush is next.',['triple','fire']],pass:['The gate guard is next.',['bolt','triple']],woods:['More knights are hiding in the trees.',['fire','bolt']],
@@ -108,7 +108,7 @@ const LEVELS=[{name:'Meadow village',range:[23,28],add:[[108,'arrow','triple',-2
  [146,'shield',-3],[146,'shield',0],[146,'shield',3],[149,'keg',-1.5],[149,'keg',1.5],[152,'bomb',0],
  [166,'run',-3],[168,'run',3],[170,'bomb',-1],[172,'bomb',1],[182,'wall',3.4],[182,'hide',3.4],[184,'wall',-3.4],[184,'hide',-3.4],
  [198,'tip','The caravan captain and his bombers!'],[198,'boss',0],[202,'bomb',-3.5],[206,'bomb',3.5],[212,'man',-2.5],[212,'man',2.5]]},
-{name:'Frozen pass',range:[23,28],add:[[22,'arrow','fire',2.6],[78,'arrow','triple',-2.6],[104,'shop','ambush'],[186,'shop','pass'],[30,'heart',3],[74,'tip','Bomb throwers! Shoot the bombs before they roll into you'],[74,'lob',0],[104,'heart',-2.6],[106,'lob',3],[132,'lob',-2],[158,'heart',2.6],[176,'lob',2.5],[180,'heart',-3],[196,'lob',0],[210,'heart',2.8]],end:232,foe:1.18,more:.4,list:[
+{name:'Frozen pass',range:[23,28],add:[[6,'arrow','triple',2.6],[38,'arrow','triple',-2.6],[72,'arrow','triple',2.6],[104,'shop','ambush'],[124,'arrow','triple',2.6],[164,'arrow','triple',-2.6],[186,'shop','pass'],[208,'arrow','triple',2.6],[30,'heart',3],[74,'tip','Bomb throwers! Shoot the bombs before they roll into you'],[74,'lob',0],[104,'heart',-2.6],[106,'lob',3],[132,'lob',-2],[158,'heart',2.6],[176,'lob',2.5],[180,'heart',-3],[196,'lob',0],[210,'heart',2.8]],end:232,foe:1.18,more:.4,list:[
  [0,'tip','Archers stay back and keep shooting. Pull long to reach them'],[0,'bow',0,26],[4,'man',-2],[4,'man',2],[14,'bow',-3],[18,'shield',1.5],[22,'man',-2.6],[23,'man',-1.4],
  [34,'run',0],[36,'run',2.5],[38,'bow',3],[46,'bomb',-1],[47,'man',-2.2],[47,'man',.4],
  [62,'shop','archers'],
