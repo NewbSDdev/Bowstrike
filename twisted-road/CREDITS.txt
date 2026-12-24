@@ -1,0 +1,4 @@
+Sound effects: Kenney (kenney.nl), CC0 1.0. Taken from the npm package game-sound-effects 0.2.2.
+Music: "Battle Theme A" by cynicmusic, CC0 1.0 (opengameart.org/content/battle-theme-a). Taken from the npm package @netforge/asset-library-files 0.2.0.
+Fonts: Lilita One and Nunito, SIL Open Font License 1.1.
+three.js, MIT.

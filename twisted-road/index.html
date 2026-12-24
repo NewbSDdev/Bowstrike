@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Twisted Road Bowstrike</title>
+<meta name="description" content="Roll along twisting paths in the sky, jump the gaps and shoot the knights. 12 levels, with a Kids mode.">
+<meta property="og:title" content="Twisted Road Bowstrike">
+<meta property="og:description" content="Roll along twisting paths in the sky, jump the gaps and shoot the knights. 12 levels, with a Kids mode.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita-one.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-600.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-800.woff2) format("woff2")}
+html,body{-webkit-touch-callout:none;overscroll-behavior:none}
+:root{color-scheme:light;--ink:#2a1748;--red:#e8402f;--sun:#ffd23f;--paper:#fff;--soft:#efe8fb}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#stage{position:relative;flex:1;height:100%;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#o{position:absolute;inset:0;pointer-events:none}
+canvas.pull{cursor:grabbing}
+h1,h2,.num,button{font-family:"Lilita One",Nunito,system-ui,sans-serif;font-weight:400}
+button{border:0;cursor:pointer;color:var(--ink);background:var(--paper);border-radius:14px;min-height:44px;min-width:44px;font-size:17px;box-shadow:0 4px 0 #2a174855}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #2a174855}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button svg{display:block;margin:auto}
+#hud{position:absolute;inset:12px 12px auto;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#hud button{pointer-events:auto;flex:none}
+#left{flex:1}
+#hearts{display:flex;gap:3px;height:28px}
+#hearts svg{width:26px;height:26px;fill:var(--red);stroke:var(--ink);stroke-width:2}
+#hearts svg.off{fill:#2a174833}
+#way{height:12px;max-width:220px;margin-top:6px;border-radius:9px;background:#2a174844;border:2px solid var(--ink);overflow:hidden}
+#way i{display:block;height:100%;width:0;background:var(--sun)}
+#score{width:fit-content;transform-origin:left center;transition:transform .12s;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;font-size:30px;line-height:1.1;margin-top:4px}
+#tip{position:absolute;top:128px;left:16px;right:16px;margin:auto;width:fit-content;max-width:min(420px,calc(100% - 32px));background:var(--ink);color:#fff;padding:9px 16px;border-radius:14px;text-align:center;font-weight:800;pointer-events:none;opacity:0;transition:opacity .25s}
+#tip.on{opacity:1}
+.bend{position:absolute;bottom:18px;width:84px;height:84px;border-radius:26px;font-size:14px;line-height:1.1;padding:6px}
+#bl{left:14px}#br{right:14px}
+.bend[aria-pressed=true]{background:var(--sun)}
+#pow{position:absolute;top:64px;right:12px;min-width:96px;height:38px;padding:0 12px 0 6px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 4px 0 #2a174855;pointer-events:none}
+#pow[hidden]{display:none}#pow i{position:absolute;inset:0;background:var(--sun);transform-origin:left}#pow svg{position:relative;width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#pow b{position:relative;font:400 21px/1 "Lilita One",sans-serif}
+#pow.low i{background:#ff8f86}
+#card{position:absolute;inset:0;display:grid;place-items:end center;padding:16px 16px 7vh;pointer-events:none}
+#card[hidden]{display:none}#stage:has(#card:not([hidden])) .bend{visibility:hidden}
+#box{pointer-events:auto;background:var(--paper);border-radius:26px;padding:22px 24px 24px;width:min(400px,100%);text-align:center;box-shadow:0 8px 0 #2a174866}
+#box h1{font-size:38px;line-height:1.05;margin:0 0 8px}
+#box p{margin:0 0 16px}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+#stats:empty{display:none}
+#stats div{background:var(--soft);border-radius:14px;padding:8px 4px;font-size:14px;line-height:1.2}
+#stats b{display:block;font:400 24px/1.15 "Lilita One",sans-serif}
+.go{background:var(--red);color:#fff;font-size:24px;padding:10px 34px;min-height:56px}
+#levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 16px}#levels[hidden]{display:none}
+#levels button{padding:0;min-height:52px;font-size:22px;background:var(--soft)}#levels button[aria-pressed=true]{background:var(--sun)}#levels button:disabled{opacity:.55;cursor:default}#levels svg{width:20px;height:20px;display:block;margin:auto}
+#jump{left:50%;margin-left:-48px;width:96px;background:var(--red);color:#fff}
+#purse{display:flex;align-items:center;gap:6px;color:#fff;font-size:20px;line-height:1.1;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;margin-top:3px}#purse i{width:18px;height:18px;border-radius:50%;background:var(--sun);border:2px solid var(--ink)}
+#opts button[aria-pressed=true]{background:var(--sun)}#opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}#opts button{padding:6px 1px;background:var(--soft);font-size:15px;line-height:1.2}#opts small{display:block;font:600 13px/1.2 Nunito,sans-serif}
+#levels{grid-template-columns:repeat(4,minmax(0,1fr))}#levels button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}#levels span{display:flex;gap:1px;margin-top:3px}#levels svg{width:14px;height:14px}
+#levels svg,.stars svg{fill:#2a174822;stroke:none}#levels svg.on,.stars svg.on{fill:#f0a800;stroke:var(--ink);stroke-width:2}
+#stats .stars{grid-column:1/-1;display:flex;justify-content:center;gap:6px;background:none;padding:0}.stars svg{width:46px;height:46px}
+@media(min-width:700px) and (max-height:640px){#card{padding-bottom:10px;place-items:center end}#levels{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+#box{padding:18px 20px 20px}#box h1{font-size:32px}#box p{margin-bottom:12px}
+[hidden]{display:none!important}
+#stage.menu #hud,#stage.menu .bend{visibility:hidden}
+#name{display:none;font:400 21px/1.1 "Lilita One",sans-serif;color:var(--red);margin:0 0 4px}#stage.menu #name{display:block}
+@media(min-width:700px) and (max-height:640px){#name{font-size:17px;margin:0}#levels button{min-height:44px}#play{min-height:48px;padding-block:6px}#opts{margin-top:10px}#box{padding-block:12px 14px}}
+#play:disabled{opacity:.6}
+#hud{top:calc(12px + env(safe-area-inset-top))}
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="c" aria-label="Bow game. Pull down, aim and let go to shoot."></canvas>
+  <canvas id="o" aria-hidden="true"></canvas>
+  <div id="hud">
+    <div id="left"><div id="hearts"></div><div id="way"><i></i></div><div id="score" class="num">0</div><div id="purse" class="num"><i></i><span id="coins">0</span></div></div>
+    <button id="snd" aria-label="Sound" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="sndw" d="M17 9q2 3 0 6M20 6q4 6 0 12"/></svg></button>
+    <button id="pau" aria-label="Pause"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
+  </div>
+  <div id="pow" hidden><i></i><svg viewBox="0 0 56 56" aria-hidden="true"></svg><b></b></div>
+  <div id="tip" role="status"></div>
+  <button class="bend" id="bl" aria-pressed="false"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 34Q2 22 23 7M13 6l11 0 0 11"/></svg>Bend left</button>
+  <button class="bend" id="jump"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 32V8M9 18L19 7l10 11"/></svg>Jump</button>
+  <button class="bend" id="br" aria-pressed="false"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 34Q36 22 15 7M25 6l-11 0 0 11"/></svg>Bend right</button>
+  <div id="card"><div id="box"><div id="name">Twisted Road Bowstrike</div><h1 id="ttl">1. First steps</h1><p id="msg">Jump the gaps and shoot the knights.</p><div id="stats"></div><div id="levels" role="group" aria-label="Levels"></div><button class="go" id="play" disabled>Loading</button><div id="opts"><button id="kids"></button><button id="pace"></button><button id="auto"></button><button id="calm"></button></div><button id="exit" hidden>All levels</button></div></div>
+</main>
+<script src="three.min.js"></script>
+<script src="kit.js"></script>
+<script src="sound.js"></script>
+<script src="level.js"></script>
+<script src="game.js"></script>
+<script src="draw.js"></script>
+</body>
+</html>
