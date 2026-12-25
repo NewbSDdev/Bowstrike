@@ -109,7 +109,10 @@ const facing=(e,dx,dz)=>{const l=Math.hypot(dx,dz)||1;return-(Math.sin(e.yaw)*dx
 const hand=()=>({x:me.x,y:me.y+BOWY,z:me.z});
 function floor(x,y,z){let best=null;for(let s=D-4;s<Math.min(TOTAL,D+80);s+=1){if(gapAt(s))continue;const X=get(T.x,s),Z=get(T.z,s),Y=get(T.y,s);if(Math.abs(Y-y)<6&&Math.hypot(X-x,Z-z)<WIDE/2+.4&&(best===null||Math.abs(Y-y)<Math.abs(best-y)))best=Y}
  for(const i of ISLES)if(Math.abs(i.y-y)<6&&Math.hypot(i.x-x,i.z-z)<i.r)best=i.y;return best}
-function makePlan(){const r=5+(S.reach-5)*pull,h=view.h+aim,o=hand(),ax=o.x+Math.sin(h)*r,az=o.z-Math.cos(h)*r;let bd=S.assist*HOW.aim,x=ax,z=az,y=null,to=null;
+// how far a pull carries, from 5 m to S.reach, and the pull that carries d metres. The last bit of the pull adds the most, so close shots stay easy to judge.
+// Far shots get a little more help with aiming. S.reach has to stay above 35 m, the farthest an archer shoots from
+const carry=p=>5+(S.reach-5)*p*(.75+.25*p),pullFor=d=>clamp((Math.sqrt(.5625+clamp((d-5)/(S.reach-5),0,1))-.75)*2,.05,1);
+function makePlan(){const r=carry(pull),h=view.h+aim,o=hand(),ax=o.x+Math.sin(h)*r,az=o.z-Math.cos(h)*r;let bd=S.assist*HOW.aim*(1+.5*clamp((r-20)/16,0,1)),x=ax,z=az,y=null,to=null;
  for(const e of things){if(e.dead||ahead(e)<1.5||ahead(e)>60)continue;let q=where(e,path(o.x,o.y,o.z,e.x,e.y,e.z).T);if(Math.abs(q.y-me.y)>11)continue;
   const dx=q.x-ax,dz=q.z-az,along=dx*Math.sin(h)-dz*Math.cos(h),side=dx*Math.cos(h)+dz*Math.sin(h),d=Math.hypot(side,along*.55)+(e.K.obj&&!e.K.get?.7:0);if(d<bd){bd=d;to=e;x=q.x;z=q.z;y=q.y+Math.min(1.1,e.K.h*.5)}}
  const f=to?null:floor(ax,me.y,az),p=path(o.x,o.y,o.z,x,y??(f===null?me.y+.4:f+.2),z);p.void=!to&&f===null;p.to=to;p.hit=null;p.end=1;
@@ -177,7 +180,7 @@ function card(t,m,b,st=''){$('ttl').textContent=t;$('msg').textContent=m;$('play
 function hold(p){if(mode!=='play')return;paused=p;if(p){release();card('Paused','Level '+(L+1)+', '+LEVEL.name,'Keep playing')}else $('card').hidden=true}
 $('pau').onclick=()=>hold(!paused);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hold(true)});
-function begin(){$('card').hidden=true;reset(mark0);mode='play';view.swing=S.calm?0:1;$('bl').hidden=$('br').hidden=!LEVEL.bend;tip(mark0?'From the checkpoint':'Level '+(L+1)+': '+LEVEL.name)}
+function begin(){globalThis.hall?.start();$('card').hidden=true;reset(mark0);mode='play';view.swing=S.calm?0:1;$('bl').hidden=$('br').hidden=!LEVEL.bend;tip(mark0?'From the checkpoint':'Level '+(L+1)+': '+LEVEL.name)}
 function fresh(){score=shots=hits=best=longest=coins=hurts=0;for(const c of COINS)c.got=false;mark0=0}
 function open_(n){lay(n);build();fresh();reset();mode='menu';D=2;place();view.ready=false;tipT=0;$('tip').classList.remove('on')}
 function choose(n){open_(n);card(`${n+1}. ${LEVEL.name}`,LEVEL.say,'Play')}
@@ -189,7 +192,8 @@ function finish(win){mode=win?'won':'lost';release();win?fx.win():fx.lose();if(w
  if(!win)mark0=Math.max(mark0,zoneAt(D));const share=COINS.length?coins/COINS.length:1,got=win?1+(share>=.7)+(hurts<=1):0,last=L===LEVELS.length-1;if(win&&got>STARS[L]){STARS[L]=got;keep()}
  const st=win?`<div class="stars">${[1,2,3].map(n=>STAR(got>=n)).join('')}</div>`+[[score,'points'],[coins+' / '+COINS.length,'coins'],[hurts,hurts===1?'heart lost':'hearts lost']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join(''):'';
  const more=got===3?'All three stars!':share<.7&&hurts>1?'Collect more coins and lose fewer hearts for more stars.':share<.7?'Collect 70% of the coins for another star.':'Lose at most one heart for another star.';
- setTimeout(()=>{if(mode==='won'||mode==='lost')card(win?last?'You beat the king!':'Level '+(L+1)+' done!':'Out of hearts',win?more:mark0?'You carry on from the checkpoint, with full hearts.':'Try again with full hearts.',win?last?'Play again':'Next level':'Try again',st)},win?1500:700)}
+ const show=()=>card(win?last?'You beat the king!':'Level '+(L+1)+' done!':'Out of hearts',win?more:mark0?'You carry on from the checkpoint, with full hearts.':'Try again with full hearts.',win?last?'Play again':'Next level':'Try again',st);
+ setTimeout(()=>{if(mode!=='won'&&mode!=='lost')return;win&&globalThis.hall?.ready()?hall.ask(show):show()},win?1500:700)}
 
 /* ---------- update ---------- */
 function ouch(n){if(safe>0||mode!=='play')return;hearts-=n;hurts+=n;safe=.8;flash=1;combo=0;fx.hurt();if(!S.calm)shake=1;hud();if(hearts<=0)finish(false)}

@@ -2,7 +2,7 @@
  * Copied from ../bow-game-test/index.html, so the sample looks the same. The level itself is in game.js. */
 const $=i=>document.getElementById(i), cv=$('c'), ov=$('o'), g=ov.getContext('2d');
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, mix=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a), TAU=Math.PI*2;
-const S={draw:.55,len:170,zoom:1.7,back:.3,reach:30,bend:.6,assist:1.7,blast:1.7,calm:matchMedia('(prefers-reduced-motion:reduce)').matches};
+const S={draw:.55,len:170,zoom:1.7,back:.3,reach:38,bend:.6,assist:1.7,blast:1.7,calm:matchMedia('(prefers-reduced-motion:reduce)').matches};
 /* v: walking speed, h: height, sh: has a shield, hp: hits, far: seconds between shots, obj: not a knight, get: shoot it to collect it */
 const KIND={man:{v:1.5,h:2.3,pts:10},run:{v:3.4,h:1.9,pts:15},shield:{v:1.2,h:2.4,pts:25,sh:1},hide:{v:0,h:2.6,pts:30},bomb:{v:2.1,h:2.2,pts:15},bow:{v:0,h:2.2,pts:20,far:4.6},
  boss:{v:.8,h:4.2,pts:150,sh:1,hp:3,big:1},king:{v:.7,h:5,pts:400,sh:1,hp:5,big:1},keg:{v:0,h:1.3,obj:1,pts:10},fence:{v:0,h:1.4,obj:1},rock:{v:0,h:1.1,obj:1},ball:{v:4,h:1.2,obj:1},heart:{v:0,h:1.7,obj:1,get:1},gift:{v:0,h:3.2,obj:1,get:1}};
